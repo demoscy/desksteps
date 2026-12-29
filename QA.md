@@ -19,6 +19,17 @@
 - The app is a fictional, static model with no calls to live systems or
   accounts. No packages were installed and no external services were created.
 - Not covered: real novice-user testing, TalkBack/VoiceOver and native
-  mobile browser behavior, persistence when browser policy blocks local
-  file origin storage, and all supported desktop browsers. Those are future
-  validation gates. This is a source-only experimental release, not a validated training course.
+  mobile browser behavior, other browser storage-policy combinations, and all
+  supported desktop browsers. Those are future validation gates. This is a source-only experimental release, not a validated training course.
+
+## Storage fallback regression
+
+- Firefox headless, isolated profiles: native storage denial was reproduced on the
+  original release (all lessons completed, but completion copy claimed saving).
+  The corrected completion message reflects the existing persistence flag.
+  Regression fixtures check working and blocked storage, all lessons, completion
+  message and footer consistency, and normal progress surviving profile reopen.
+- On Firefox 162.0.2, all 11 blocked-storage checks and 11 working-storage
+  checks passed, plus all 6 checks reopening the same working profile.
+  Existing regression checks still pass: 55 model checks and 16 browser
+  checks at each desktop and mobile viewport.

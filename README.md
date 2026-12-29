@@ -36,6 +36,22 @@ a visible result block reports real click-throughs, all lessons completed,
 local storage, cancel/reset, restart and keyboard-accessible buttons. It
 does not connect to a server. The release HTML itself contains no test mode.
 
+### Storage fallback regression (Firefox)
+
+Generate both disposable fixtures with:
+
+    node browser-storage-test.cjs working
+    node browser-storage-test.cjs blocked
+
+Use separate **temporary Firefox profiles**, never your everyday profile. Run
+the working fixture with normal storage: it should report PASS, and opening
+it again with the same profile should report that all five lessons survived.
+For the blocked fixture, set the preference `dom.storage.enabled` to false
+only in the temporary profile, then open the blocked HTML. The fixture first
+checks that writing is denied by the browser, completes the lessons through
+real button clicks, and verifies the completion card and footer both describe
+unsaved progress. There is no server, install, or real account data involved.
+
 ## Development
 
 The general learn-by-doing concept was motivated by [Half Baked #757](https://read.gethalfbaked.com/p/half-baked-757-diy-duolingo).

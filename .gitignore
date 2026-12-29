@@ -2,3 +2,4 @@ DeskSteps-test.html
 *.log
 node_modules/
 .DS_Store
+DeskSteps-storage-*-test.html

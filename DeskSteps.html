@@ -108,7 +108,7 @@ function render(focus=false){
  if(isDone){
   const done=el("div","done-box");done.append(el("div","done-icon","✓"));const h=el("h3",null,"Nicely done. Lesson complete.");h.id="practice-heading";done.append(h,el("p",null,feedback&&feedback.ok?feedback.message: "You've completed every step in this practice lesson."),el("p",null,lesson.tip));
   const actions=el("div","done-actions"),next=LESSONS.find(l=>state.steps[l.id]<l.steps.length&&l.id!==lesson.id);
-  if(next){const b=el("button","primary","Next lesson · "+next.title);b.type="button";b.id="next-lesson";b.addEventListener("click",()=>choose(next.id));actions.append(b)}else{actions.append(el("p",null,"All five lessons complete. Your progress is saved locally."))}
+  if(next){const b=el("button","primary","Next lesson · "+next.title);b.type="button";b.id="next-lesson";b.addEventListener("click",()=>choose(next.id));actions.append(b)}else{actions.append(el("p",null,persistent?"All five lessons complete. Your progress is saved locally.":"All five lessons complete. Progress is not saved after this page closes."))}
   const retry=el("button","secondary","Practise again");retry.type="button";retry.addEventListener("click",()=>openDialog("retry-dialog"));actions.append(retry);done.append(actions);practice.append(done);
  }else{
   const step=lesson.steps[stepIndex],head=el("div","instruct");head.append(el("div","step-no",String(stepIndex+1)));const text=el("div");const h=el("h3",null,step.heading);h.id="practice-heading";text.append(h,el("p",null,step.prompt));head.append(text);practice.append(head);
